@@ -17,7 +17,7 @@ createServer(async(req,res)=>{
     'X-Content-Type-Options':'nosniff',
     'Referrer-Policy':'no-referrer',
     'Cache-Control':'no-store',
-    'Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    'Content-Security-Policy':"default-src 'self'; connect-src 'self' https://firstvote-index.vercel.app; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
   };
   if(!['GET','HEAD'].includes(req.method)){
     res.writeHead(405,{...headers,'Content-Type':'text/plain; charset=utf-8','Allow':'GET, HEAD'}).end('Method not allowed');
