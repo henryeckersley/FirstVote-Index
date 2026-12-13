@@ -19,6 +19,8 @@ jobs:
           node --check server.mjs
       - name: Core tests
         run: node --test tests/core.test.mjs
+      - name: Evidence engine tests
+        run: node --test tests/scan-core.test.mjs tests/scan-api.test.mjs
       - name: Browser and server smoke test
         run: |
           npm install --ignore-scripts --no-audit --no-fund
@@ -26,6 +28,7 @@ jobs:
           sleep 2
           npm run test:browser
           node tests/screenshots.mjs
+          SCAN_BASE=http://127.0.0.1:3000/ node tests/scan-browser.mjs
 
       - uses: actions/upload-artifact@v4
         with:

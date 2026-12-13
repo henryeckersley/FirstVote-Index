@@ -8,7 +8,7 @@ const ROOT=dirname(fileURLToPath(import.meta.url));
 const PORT=Number(process.env.PORT||3000);
 if(!Number.isInteger(PORT)||PORT<1||PORT>65535)throw new Error('PORT must be 1–65535');
 const FILES=new Map([
-  ['/','index.html'],['/index.html','index.html'],['/styles.css','styles.css'],
+  ['/','index.html'],['/index.html','index.html'],['/workbench.html','workbench.html'],['/scan.css','scan.css'],['/scan.mjs','scan.mjs'],['/scan-core.mjs','scan-core.mjs'],['/styles.css','styles.css'],
   ['/app.mjs','app.mjs'],['/core.mjs','core.mjs']
 ]);
 const TYPES={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.mjs':'text/javascript; charset=utf-8'};
@@ -17,7 +17,7 @@ createServer(async(req,res)=>{
     'X-Content-Type-Options':'nosniff',
     'Referrer-Policy':'no-referrer',
     'Cache-Control':'no-store',
-    'Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    'Content-Security-Policy':"default-src 'self'; connect-src 'self' https://firstvote-index.vercel.app; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
   };
   if(!['GET','HEAD'].includes(req.method)){
     res.writeHead(405,{...headers,'Content-Type':'text/plain; charset=utf-8','Allow':'GET, HEAD'}).end('Method not allowed');

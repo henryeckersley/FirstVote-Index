@@ -9,7 +9,7 @@ const exceptions=[];
 page.on('pageerror',e=>exceptions.push(e.message));
 const BASE=process.env.BASE_URL||'http://127.0.0.1:3000/';
 try{
-  await page.goto(BASE,{waitUntil:'networkidle'});
+  await page.goto(BASE+'workbench.html',{waitUntil:'networkidle'});
   assert.match(await page.title(),/FirstVote Index/);
   assert.equal(await page.locator('#recordCount').innerText(),'0');
   assert.equal(await page.locator('#reportGrid .report-card').count(),0);
