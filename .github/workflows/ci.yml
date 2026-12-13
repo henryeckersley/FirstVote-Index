@@ -20,7 +20,7 @@ jobs:
       - name: Core tests
         run: node --test tests/core.test.mjs
       - name: Evidence engine tests
-        run: node --test tests/scan-core.test.mjs tests/scan-api.test.mjs
+        run: node --test tests/scan-core.test.mjs tests/scan-api.test.mjs tests/capture.test.mjs
       - name: Browser and server smoke test
         run: |
           npm install --ignore-scripts --no-audit --no-fund
