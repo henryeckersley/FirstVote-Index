@@ -18,7 +18,7 @@ jobs:
           node --check app.mjs
           node --check server.mjs
       - name: Core tests
-        run: node --test tests/core.test.mjs
+        run: node --test tests/core.test.mjs tests/index-core.test.mjs
       - name: Evidence engine tests
         run: node --test tests/scan-core.test.mjs tests/scan-api.test.mjs
       - name: Browser and server smoke test
@@ -30,6 +30,7 @@ jobs:
           node tests/screenshots.mjs
           SCAN_BASE=http://127.0.0.1:3000/scan.html node tests/scan-browser.mjs
           node tests/research-browser.mjs
+          node tests/index-browser.mjs
 
       - uses: actions/upload-artifact@v4
         with:

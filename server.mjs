@@ -8,7 +8,7 @@ const ROOT=dirname(fileURLToPath(import.meta.url));
 const PORT=Number(process.env.PORT||3000);
 if(!Number.isInteger(PORT)||PORT<1||PORT>65535)throw new Error('PORT must be 1–65535');
 const FILES=new Map([
-  ['/','index.html'],['/index.html','index.html'],['/scan.html','scan.html'],['/research.css','research.css'],['/research.mjs','research.mjs'],['/pilot.json','pilot.json'],['/workbench.html','workbench.html'],['/scan.css','scan.css'],['/scan.mjs','scan.mjs'],['/scan-core.mjs','scan-core.mjs'],['/styles.css','styles.css'],
+  ['/','index.html'],['/index-ui.css','index-ui.css'],['/index-ui.mjs','index-ui.mjs'],['/index-core.mjs','index-core.mjs'],['/index-data.json','index-data.json'],['/research.html','research.html'],['/index.html','index.html'],['/scan.html','scan.html'],['/research.css','research.css'],['/research.mjs','research.mjs'],['/pilot.json','pilot.json'],['/workbench.html','workbench.html'],['/scan.css','scan.css'],['/scan.mjs','scan.mjs'],['/scan-core.mjs','scan-core.mjs'],['/styles.css','styles.css'],
   ['/app.mjs','app.mjs'],['/core.mjs','core.mjs']
 ]);
 const TYPES={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8'};
