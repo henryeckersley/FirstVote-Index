@@ -38,6 +38,7 @@ export function validateAudit(source) {
   if (!validUrl(officialUrl)) throw new Error('Source must be a valid HTTP(S) URL without credentials');
   if (!validDate(checkedOn)) throw new Error('Inspection date must be a real date in YYYY-MM-DD format');
   if (typeof source.reviewed!=='boolean') throw new Error('Review status must be true or false');
+  if (source.reviewed && (!officialUrl || notes.length < 20)) throw new Error('Reviewed audits require a cited source and documented findings');
   const scores={};
   for(const p of PILLARS) {
     const n=source[p.id];
