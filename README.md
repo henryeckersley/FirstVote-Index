@@ -1,5 +1,9 @@
 # FirstVote Index
 
+## Automatic source evidence scanner
+
+The home page scans a government URL or pasted source and extracts question-matched passages, links, dates, and contact mentions. Export a dated evidence report in Markdown or JSON. A match is not a verified answer or official voting advice. The scored manual assessment remains available at workbench.html. Hosted URL retrieval supports HTTPS .gov and state .us websites; paste text or HTML for other domains or blocked pages.
+
 A local-first audit workbench for evaluating how easy election information is to use for first-time voters. The root of this repository is now the runnable application. The original April 2026 package is retained as an historical archive, not as the active release.
 
 ## Open it

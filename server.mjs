@@ -8,7 +8,7 @@ const ROOT=dirname(fileURLToPath(import.meta.url));
 const PORT=Number(process.env.PORT||3000);
 if(!Number.isInteger(PORT)||PORT<1||PORT>65535)throw new Error('PORT must be 1–65535');
 const FILES=new Map([
-  ['/','index.html'],['/index.html','index.html'],['/styles.css','styles.css'],
+  ['/','index.html'],['/index.html','index.html'],['/workbench.html','workbench.html'],['/scan.css','scan.css'],['/scan.mjs','scan.mjs'],['/scan-core.mjs','scan-core.mjs'],['/styles.css','styles.css'],
   ['/app.mjs','app.mjs'],['/core.mjs','core.mjs']
 ]);
 const TYPES={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.mjs':'text/javascript; charset=utf-8'};
