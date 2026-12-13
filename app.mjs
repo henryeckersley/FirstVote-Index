@@ -171,5 +171,17 @@ el('clearAll').addEventListener('click',()=>{
     status('All local records cleared.');
   }catch(error){status('Could not clear browser storage: '+error.message,true)}
 });
+el('sample').addEventListener('click',()=>{
+  if(editingId || Array.from(form.elements).some(field=>field.name!=='checkedOn' && field.name!=='reviewed' && field.name && field.value && field.type!=='submit')){
+    if(!confirm('Replace the current unsaved form with a fictional example? Saved records will not change.'))return;
+  }
+  resetForm();
+  const example={jurisdiction:'Example County (fictional)',state:'Example State',task:'Find registration instructions and voting options',
+    officialUrl:'',registration:'4',absentee:'3',education:'4',usability:'3',notes:'Fictional practice audit. The registration instructions are clear, but information about voting options is split across several pages. No official source was verified.'};
+  for(const [name,value] of Object.entries(example))form.elements.namedItem(name).value=value;
+  form.elements.reviewed.checked=false;
+  status('Fictional example loaded. You can edit the ratings or save it as a draft.');
+  el('audit').scrollIntoView({block:'start'});
+});
 form.elements.checkedOn.max=localDate();
 load();resetForm();render();

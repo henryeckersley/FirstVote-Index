@@ -15,30 +15,17 @@
   <nav aria-label="Page navigation"><a href="#method">Method</a><a href="#audit">New audit</a><a href="#records">Records</a><a class="source-link" href="https://github.com/henryeckersley/FirstVote-Index">Source</a></nav>
 </header>
 <main id="main">
-<section class="intro">
-  <div class="inner intro-grid">
-    <div>
-      <p class="eyebrow">Independent civic usability research <span aria-hidden="true">/</span> Research workspace</p>
-      <h1>The first vote should not be the hardest.</h1>
-      <p class="lead">FirstVote Index examines the experience of navigating election information for the first time. Record an audit. Preserve its sources. Make a case for better public guidance.</p>
-      <div class="intro-actions"><a class="button light" href="#audit">Begin an audit</a><a class="underlined" href="#method">How scoring works</a></div>
-    </div>
-    <div class="visual" aria-hidden="true"><div class="visual-top"><span>FIELD NOTES / 01</span><span>PUBLIC INFORMATION</span></div><div class="visual-lines"><span>REGISTER</span><span>FIND YOUR OPTIONS</span><span>MAKE A PLAN</span><span class="visual-large">VOTE<span class="dot">.</span></span></div><div class="visual-bottom">Four criteria. One essential question: can a new voter find a way through?</div></div>
-  </div>
-</section>
-<section id="method" class="method section inner">
-  <div class="section-kicker">01 / The rubric</div><div class="method-layout"><div><h2>Four things a first-time voter needs.</h2><p class="muted">Each criterion receives a 1–5 score. Scores are averaged equally. A high score is not evidence that a deadline, requirement or form is legally current. Dates and official sources need separate verification.</p></div><div class="pillars">
-  <div class="pillar"><span class="pill-num">01</span><div><h3>Registration</h3><p>Eligibility, where to begin, what to submit and how to confirm registration.</p></div></div>
-  <div class="pillar"><span class="pill-num">02</span><div><h3>Voting options</h3><p>Absentee, early and Election Day guidance; deadlines and locations.</p></div></div>
-  <div class="pillar"><span class="pill-num">03</span><div><h3>Voter education</h3><p>Plain-language explanations, necessary documents, sample materials and support.</p></div></div>
-  <div class="pillar"><span class="pill-num">04</span><div><h3>Usability</h3><p>Findability, working links, mobile access and completion of a realistic task.</p></div></div>
-  </div></div>
+<section class="intro inner">
+  <p class="eyebrow">First-time voter information</p>
+  <h1>Audit the voter experience.</h1>
+  <p class="lead">Assess how easily a new voter can find and use election information. Keep the source, findings and scores together.</p>
+  <div class="intro-actions"><a class="button secondary" href="#audit">Start an audit</a><button class="button secondary" id="sample" type="button">Try an example</button><a href="#method">Scoring guide</a></div>
 </section>
 <div class="workspace-wrap">
 <div class="inner workspace-grid">
 <section id="audit" class="panel" aria-labelledby="audit-title">
-  <div class="panel-header"><div><p class="section-kicker">02 / Field assessment</p><h2 id="audit-title">Record an audit</h2></div><span class="panel-tag" id="mode">NEW RECORD</span></div>
-  <p class="muted small">This is your local workspace, not a public submissions system. Everything remains in this browser unless you export it.</p>
+  <div class="panel-header"><div><p class="section-kicker">New assessment</p><h2 id="audit-title">Record an audit</h2></div><span class="panel-tag" id="mode">NEW RECORD</span></div>
+  <p class="muted small">Records are saved on this device. Export JSON to keep a backup.</p>
   <form id="auditForm" novalidate>
     <div class="form-grid">
       <label class="field">Jurisdiction <input name="jurisdiction" maxlength="120" required placeholder="Example County" autocomplete="off"></label>
@@ -54,26 +41,34 @@
       <label class="scale-row">Voter education <span class="sub">Does the page explain the process without assumed knowledge?</span><select required name="education"><option value="">Select rating</option><option value="1">1 — Severe barrier</option><option value="2">2 — Difficult</option><option value="3">3 — Usable with friction</option><option value="4">4 — Mostly clear</option><option value="5">5 — Exceptionally clear</option></select></label>
       <label class="scale-row">Overall usability <span class="sub">Can the voter finish a practical information task?</span><select required name="usability"><option value="">Select rating</option><option value="1">1 — Severe barrier</option><option value="2">2 — Difficult</option><option value="3">3 — Usable with friction</option><option value="4">4 — Mostly clear</option><option value="5">5 — Exceptionally clear</option></select></label>
     </div>
-    <label class="field note-field">Findings and independent sources checked <textarea name="notes" maxlength="5000" rows="6" placeholder="Record what the page actually said, which links worked, which sources verified deadlines, and the highest-priority fix."></textarea></label>
+    <label class="field note-field">Findings and sources checked <textarea name="notes" maxlength="5000" rows="6" placeholder="Record what the page actually said, which links worked, which sources verified deadlines, and the highest-priority fix."></textarea></label>
     <label class="verify"><input type="checkbox" name="reviewed"><span><strong>Mark this audit reviewed.</strong> I inspected the live information and checked applicable facts and deadlines against current official guidance. Leave unchecked for a draft assessment.</span></label>
     <div class="form-actions"><button class="button" type="submit" id="submit">Save local audit</button><button class="button secondary" type="button" id="cancelEdit" hidden>Cancel edit</button></div>
     <p class="status" id="status" role="status" aria-live="polite">Enter an assessment to create the first record.</p>
   </form>
 </section>
 <aside class="sidebar">
-  <section class="summary-panel"><p class="section-kicker">The index / local workspace</p><div class="summary-grid"><div><div class="summary-num" id="recordCount">0</div><div class="summary-caption">Saved audits</div></div><div><div class="summary-num" id="reviewCount">0</div><div class="summary-caption">Reviewed</div></div></div><div class="summary-rule"></div><p>Drafts and reviewed audits are deliberately separated. A score is an evaluation of the information experience, not a prediction of voter participation or proof of election compliance.</p></section>
-  <section class="aside-note"><div class="aside-icon">!</div><h3>Election rules change.</h3><p>Before treating any audit as current, check the latest dates and rules on official election-office websites. No live election facts are supplied by this app.</p></section>
-  <section class="aside-note border"><h3>Work offline, publish deliberately.</h3><p>Your entries use local browser storage. The export files are portable, but not uploaded to a shared database or publicly published.</p></section>
+  <section class="summary-panel"><p class="section-kicker">Your audit register</p><div class="summary-grid"><div><div class="summary-num" id="recordCount">0</div><div class="summary-caption">Saved audits</div></div><div><div class="summary-num" id="reviewCount">0</div><div class="summary-caption">Reviewed</div></div></div><div class="summary-rule"></div><p>Reviewed audits include a cited source and notes. Drafts are not verified ratings.</p></section>
+  <section class="aside-note"><div class="aside-icon">!</div><h3>Election rules change.</h3><p>Check current rules and deadlines with the election office. This tool does not supply live election facts.</p></section>
+  <section class="aside-note border"><h3>Your records stay local.</h3><p>Export a JSON backup to move your records to another browser or device.</p></section>
 </aside>
 </div>
 </div>
 <section id="records" class="inner records-section">
-  <div class="records-head"><div><p class="section-kicker">03 / Audit register</p><h2>Saved assessments</h2><p class="muted small">Personal records on this device. Drafts are not published ratings.</p></div><div class="record-actions"><button type="button" class="button secondary" id="exportJson">Export JSON</button><button type="button" class="button secondary" id="exportCsv">Export CSV</button><label class="button secondary file-label" for="importFile">Import JSON</label><input id="importFile" type="file" accept=".json,application/json"><button type="button" class="button subtle-danger" id="clearAll">Clear all</button></div></div>
+  <div class="records-head"><div><p class="section-kicker">Your records</p><h2>Saved assessments</h2><p class="muted small">Personal records on this device. Drafts are not published ratings.</p></div><div class="record-actions"><button type="button" class="button secondary" id="exportJson">Export JSON</button><button type="button" class="button secondary" id="exportCsv">Export CSV</button><input id="importFile" type="file" accept=".json,application/json"><label class="button secondary file-label" for="importFile">Import JSON</label><button type="button" class="button subtle-danger" id="clearAll">Clear all</button></div></div>
   <div class="filterbar"><label for="search" class="search-label">Find an audit <input id="search" type="search" placeholder="Search jurisdiction, state or task" autocomplete="off"></label><label for="filter" class="filter-label">Status <select id="filter"><option value="all">All records</option><option value="reviewed">Reviewed</option><option value="draft">Draft</option></select></label></div>
   <div id="reportGrid" class="report-grid" aria-live="polite"><p class="empty">No audits saved yet. The first assessment you create will appear here.</p></div>
 </section>
+<section id="method" class="method section inner">
+  <div class="method-layout"><div><h2>Scoring guide</h2><p class="muted">Rate each criterion from 1 (severe barrier) to 5 (exceptionally clear). The four scores have equal weight. Verify current rules and deadlines separately.</p></div><div class="pillars">
+  <div class="pillar"><span class="pill-num">01</span><div><h3>Registration</h3><p>Eligibility, where to begin, what to submit and how to confirm registration.</p></div></div>
+  <div class="pillar"><span class="pill-num">02</span><div><h3>Voting options</h3><p>Absentee, early and Election Day guidance; deadlines and locations.</p></div></div>
+  <div class="pillar"><span class="pill-num">03</span><div><h3>Voter education</h3><p>Plain-language explanations, necessary documents, sample materials and support.</p></div></div>
+  <div class="pillar"><span class="pill-num">04</span><div><h3>Usability</h3><p>Findability, working links, mobile access and completion of a realistic task.</p></div></div>
+  </div></div>
+</section>
 </main>
-<footer><div class="inner footer-content"><span>FirstVote Index</span><p>A practical audit instrument. Never a substitute for an election official.</p><a href="https://github.com/henryeckersley/FirstVote-Index">Code and methodology</a></div></footer>
+<footer><div class="inner footer-content"><span>FirstVote Index</span><p>Independent assessment of public information. Not an official election service.</p><a href="https://github.com/henryeckersley/FirstVote-Index">Code and methodology</a></div></footer>
 <script type="module" src="./app.mjs"></script>
 </body>
 </html>
