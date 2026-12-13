@@ -35,7 +35,7 @@ try{
   await page.getByRole('button',{name:'Edit',exact:true}).click();
   await page.locator('[name=registration]').selectOption('5');
   await page.getByRole('button',{name:'Save changes'}).click();
-  assert.equal(await page.locator('.report-card .card-score').innerText(),'4.25 / 5\nFour equally weighted criteria');
+  assert.match(await page.locator('.report-card .card-score').innerText(),/^4\.25 \/ 5\s+Four equally weighted criteria$/);
 
   const downloadJson=page.waitForEvent('download');
   await page.getByRole('button',{name:'Export JSON'}).click();
