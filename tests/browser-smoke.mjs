@@ -32,7 +32,7 @@ try{
 
   await page.reload({waitUntil:'networkidle'});
   assert.equal(await page.locator('#recordCount').innerText(),'1','Storage must survive reload');
-  await page.getByRole('button',{name:'Edit'}).click();
+  await page.getByRole('button',{name:'Edit',exact:true}).click();
   await page.locator('[name=registration]').selectOption('5');
   await page.getByRole('button',{name:'Save changes'}).click();
   assert.equal(await page.locator('.report-card .card-score').innerText(),'4.25 / 5\nFour equally weighted criteria');
