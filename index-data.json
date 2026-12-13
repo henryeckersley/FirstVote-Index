@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-13.4",
+  "version": "2026-12-13.5",
   "date": "2026-12-13",
   "state": "Georgia",
   "method": "Pilot v3: four equally weighted categories (25 points each), three checkpoints per category. Each checkpoint is coded 1 for a clear task-specific route or direct answer in the retrieved entry page; 0.5 for a broader route with a documented relevant destination; 0 if no identifiable route was found. Score = sum of the 12 observations / 12 × 100, rounded to one decimal. The audit measures discoverability of information, not legal accuracy, actual voter access, election integrity or accessibility compliance. Review date is the date of source inspection, not necessarily the page's last update. Prior pilot versions used a different five-task rubric and are not directly comparable.",
@@ -101,8 +101,9 @@
           "status": "named"
         },
         {
-          "label": "No clearly identified route in reviewed entry-page text",
-          "status": "missing"
+          "label": "Voter Qualifications and Registration → Identification",
+          "status": "general",
+          "support": "https://www.claytoncountyga.gov/government/elections-and-registration/voter-qualifications-and-registration/"
         },
         {
           "label": "Sample Ballots",
@@ -148,9 +149,9 @@
           "status": "named"
         },
         {
-          "label": "My Voter Page",
+          "label": "Know Before You Vote → Early Voting",
           "status": "general",
-          "support": "https://mvp.sos.ga.gov/s/"
+          "support": "https://dekalbcountyga.gov/sites/default/files/2026-10/KnowBefore2%208.5x11.png"
         },
         {
           "label": "Vote by Mail/Absentee",
@@ -161,8 +162,9 @@
           "status": "named"
         },
         {
-          "label": "My Voter Page",
-          "status": "general"
+          "label": "Know Before You Vote → Review your sample ballot",
+          "status": "general",
+          "support": "https://dekalbcountyga.gov/sites/default/files/2026-10/KnowBefore2%208.5x11.png"
         },
         {
           "label": "Current Elections",
@@ -192,8 +194,9 @@
           "status": "named"
         },
         {
-          "label": "No clearly identified route in reviewed entry-page text",
-          "status": "missing"
+          "label": "Register to Vote → Confirm Eligibility",
+          "status": "general",
+          "support": "https://www.fultoncountyga.gov/Inside-Fulton-County/Fulton-County-Departments/Registration-and-Elections/Voter-Registration"
         },
         {
           "label": "Go to the Georgia my voter page",
