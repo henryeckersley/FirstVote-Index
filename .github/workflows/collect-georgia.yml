@@ -23,3 +23,33 @@ jobs:
           name: statewide-evidence
           path: collection-output/
           if-no-files-found: error
+  stage:
+    needs: collect
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: release/statewide-evidence
+      - uses: actions/download-artifact@v4
+        with:
+          name: statewide-evidence
+          path: collection-output
+      - name: Validate and stage generated dataset
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('collection-output/index-data.json').read_text())
+          assert len(d['counties'])==159
+          assert len({c['id'] for c in d['counties']})==159
+          assert all(len(c['items'])==12 for c in d['counties'])
+          assert any(c['status']=='scanned' for c in d['counties'])
+          Path('collected-statewide.json').write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add collected-statewide.json
+          git diff --cached --quiet || git commit -m "Stage dated statewide scan evidence"
+          git push origin HEAD:release/statewide-evidence
