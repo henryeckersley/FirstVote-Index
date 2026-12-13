@@ -2,7 +2,7 @@ import {chromium} from 'playwright-core';import assert from 'node:assert/strict'
 await mkdir('live-screenshots',{recursive:true});
 const browser=await chromium.launch({headless:true,executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
 try{
- for(const [name,url,source] of [['firstvote','https://firstvote-index.vercel.app/','https://vote.gov/register/georgia'],['civic-optics','https://henryeckersley.github.io/civic-optics-protocol/','https://www.usa.gov/passport']]){
+ for(const [name,url,source] of [['firstvote','https://firstvote-index.vercel.app/','https://www.eac.gov/voters'],['civic-optics','https://henryeckersley.github.io/civic-optics-protocol/','https://www.usa.gov/passport']]){
   const context=await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true});const page=await context.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(url,{waitUntil:'domcontentloaded',timeout:45000});
   await page.locator('#url').fill(source);await page.locator('#follow').uncheck();await page.getByRole('button',{name:'Scan page'}).click();
