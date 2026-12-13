@@ -92,6 +92,14 @@ try{
   assert.ok([403,404].includes(forbidden.status()));
   const api=await context.request.post(BASE+'api/audits',{data:{malicious:true}});
   assert.equal(api.status(),405);
+  for(const width of [390,320]){
+    await page.setViewportSize({width,height:844});
+    const extent=await page.evaluate(()=>({document:document.documentElement.scrollWidth,window:window.innerWidth}));
+    assert.ok(extent.document<=extent.window+1,'Horizontal overflow at '+width+'px: '+JSON.stringify(extent));
+    assert.equal(await page.locator('#auditForm').isVisible(),true);
+    assert.equal(await page.locator('#reportGrid').isVisible(),true);
+  }
+  await page.setViewportSize({width:1280,height:720});
   assert.deepEqual(exceptions,[]);
   process.stdout.write('PASS: browser save, persistence, edit, export, import, safe rendering, filters, deletion and server boundaries\n');
 } finally {await browser.close()}
