@@ -1,8 +1,8 @@
 {
-  "version": "2026-12-13.2",
+  "version": "2026-12-13.3",
   "date": "2026-12-13",
   "state": "Georgia",
-  "method": "Five tasks, 20 points each. Explicit task-specific link or linked heading: 20. A general portal or broader category containing the task: 10. No identifiable route in the retrieved entry-page text: 0. This is a navigation-label index, not an assessment of election integrity, actual voting access, visual usability or legal compliance. Evidence was inspected in retrieved page text on December 13, 2026; destination completion was not tested.",
+  "method": "Five tasks, 20 points each. Explicit task-specific link or linked heading: 20. A broader link with a documented route to that task: 10. No identifiable route in the retrieved entry-page text: 0. This score measures navigation labels in retrieved text, not election integrity, voting access, visual usability, destination completion or legal compliance. Reviewed December 13, 2026; no submission or authentication attempted. Where source extraction misses dynamic elements, these observations can undercount available routes.",
   "tasks": [
     {
       "id": "register",
@@ -145,7 +145,7 @@
       "entry": "https://www.cobbcounty.gov/elections",
       "items": [
         {
-          "label": "Voter Registration",
+          "label": "Voter Registration (links to a registration section)",
           "status": "general"
         },
         {
@@ -161,7 +161,7 @@
           "status": "named"
         },
         {
-          "label": "Voting",
+          "label": "Am I Registered? (My Voter Page is a broader route to sample ballots)",
           "status": "general"
         }
       ]
@@ -176,8 +176,8 @@
           "status": "named"
         },
         {
-          "label": "Voting",
-          "status": "general"
+          "label": "No explicit or verified general route in retrieved entry-page text",
+          "status": "missing"
         },
         {
           "label": "Election Day Voting Locations",
@@ -188,8 +188,8 @@
           "status": "named"
         },
         {
-          "label": "Voting",
-          "status": "general"
+          "label": "No explicit or verified general route in retrieved entry-page text",
+          "status": "missing"
         }
       ]
     }
