@@ -1,6 +1,31 @@
 export const POINTS=Object.freeze({named:1,general:.5,missing:0});
 export const LABELS={named:'Clearly labeled',general:'Broader route',missing:'Not found'};
-export function validate(d){if(!d||d.tasks?.length!==12||d.groups?.length!==4||!Array.isArray(d.counties))throw Error('Invalid index data');for(const g of d.groups)if(d.tasks.filter(t=>t.group===g.id).length!==3)throw Error('Unbalanced rubric');const ids=new Set();for(const c of d.counties){if(ids.has(c.id)||c.items?.length!==12||!/^https:\/\/[^/]+/.test(c.entry))throw Error('Invalid county record');ids.add(c.id);for(const x of c.items){if(!Object.hasOwn(POINTS,x.status)||typeof x.label!=='string')throw Error('Invalid finding')}}return d}
+function official(value){
+ const url=new URL(value)
+ return url.protocol==='https:' && url.hostname.endsWith('.gov') &&
+   !url.username && !url.password && !url.port
+}
+export function validate(d){
+ if(!Array.isArray(d?.tasks)||d.tasks.length!==12||!Array.isArray(d.groups)||
+    d.groups.length!==4||!Array.isArray(d.counties)||!d.counties.length)
+   throw Error('Invalid index data')
+ for(const rows of [d.groups,d.tasks,d.counties]){
+   if(new Set(rows.map(row=>row.id)).size!==rows.length||
+      rows.some(row=>typeof row.id!=='string'||!/^[a-z][a-z0-9-]*$/.test(row.id)))
+     throw Error('Invalid or duplicate identifier')
+ }
+ for(const g of d.groups)
+   if(d.tasks.filter(t=>t.group===g.id).length!==3)throw Error('Unbalanced rubric')
+ for(const c of d.counties){
+   if(!Array.isArray(c.items)||c.items.length!==12||!official(c.entry))
+     throw Error('Invalid county record')
+   for(const x of c.items){
+     if(!Object.hasOwn(POINTS,x.status)||typeof x.label!=='string'||(x.support&&!official(x.support)))
+       throw Error('Invalid finding')
+   }
+ }
+ return d
+}
 const round=n=>Math.round(n*10)/10;
 export function score(c){return round(c.items.reduce((n,x)=>n+POINTS[x.status],0)/12*100)}
 export function groupScore(d,c,id){return round(d.tasks.reduce((n,t,i)=>n+(t.group===id?POINTS[c.items[i].status]:0),0)/3*25)}

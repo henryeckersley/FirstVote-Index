@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test tests/core.test.mjs",
-    "test:browser": "node tests/browser-smoke.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/index-browser.mjs"
   },
   "devDependencies": {
     "playwright-core": "1.58.2"
