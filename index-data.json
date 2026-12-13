@@ -1,0 +1,172 @@
+{
+  "version": "2026-12-13.1",
+  "date": "2026-12-13",
+  "state": "Georgia",
+  "method": "A named route is a task-specific link or a linked card with an explicit task heading in the retrieved election-office entry page. A general route is an identified multipurpose portal without a task-specific label. Not seen means no such route was identified in the retrieved text. This measures discoverability of labels only, not visual prominence, actual completion, current deadlines, compliance or voting access. Official destination URLs are separately sourced; no submission or authentication was attempted.",
+  "tasks": [
+    {
+      "id": "register",
+      "label": "Register to vote",
+      "short": "Register",
+      "url": "https://sos.ga.gov/how-to-guide/how-guide-register-vote"
+    },
+    {
+      "id": "status",
+      "label": "Check registration",
+      "short": "Check status",
+      "url": "https://mvp.sos.ga.gov/s/"
+    },
+    {
+      "id": "poll",
+      "label": "Find polling place",
+      "short": "Find polling place",
+      "url": "https://mvp.sos.ga.gov/s/"
+    },
+    {
+      "id": "mail",
+      "label": "Vote by mail",
+      "short": "Vote by mail",
+      "url": "https://sos.ga.gov/voter-resources"
+    },
+    {
+      "id": "ballot",
+      "label": "View sample ballot",
+      "short": "Sample ballot",
+      "url": "https://mvp.sos.ga.gov/s/"
+    }
+  ],
+  "counties": [
+    {
+      "id": "clayton",
+      "name": "Clayton",
+      "entry": "https://www.claytoncountyga.gov/government/elections-and-registration/",
+      "phone": "770-477-3372",
+      "items": [
+        {
+          "label": "Voter Qualifications and Registration",
+          "url": "https://www.claytoncountyga.gov/government/elections-and-registration/voter-qualifications-and-registration/",
+          "status": "named"
+        },
+        {
+          "label": "Check My Voter Status",
+          "url": "https://mvp.sos.ga.gov/s/",
+          "status": "named"
+        },
+        {
+          "label": "Poll Locator",
+          "url": "https://mvp.sos.ga.gov/s/",
+          "status": "named"
+        },
+        {
+          "label": "Absentee",
+          "url": "https://www.claytoncountyga.gov/government/elections-and-registration/absentee/",
+          "status": "named"
+        },
+        {
+          "label": "Sample Ballots",
+          "url": "https://www.claytoncountyga.gov/government/elections-and-registration/sample-ballots/",
+          "status": "named"
+        }
+      ]
+    },
+    {
+      "id": "dekalb",
+      "name": "DeKalb",
+      "entry": "https://dekalbcountyga.gov/departments/voter-registration-and-elections",
+      "phone": "404-298-4020",
+      "items": [
+        {
+          "label": "Register to Vote",
+          "url": "https://dekalbcountyga.gov/departments/voter-registration-and-elections/register-to-vote",
+          "status": "named"
+        },
+        {
+          "label": "Check Registration Status",
+          "url": "https://mvp.sos.ga.gov/s/",
+          "status": "named"
+        },
+        {
+          "label": "Find Your Polling Location",
+          "url": "https://mvp.sos.ga.gov/s/",
+          "status": "named"
+        },
+        {
+          "label": "Vote by Mail/Absentee",
+          "url": "https://sos.ga.gov/voter-resources",
+          "status": "named"
+        },
+        {
+          "label": "My Voter Page",
+          "url": "https://mvp.sos.ga.gov/s/",
+          "status": "general"
+        }
+      ]
+    },
+    {
+      "id": "fulton",
+      "name": "Fulton",
+      "entry": "https://www.fultoncountyga.gov/inside-fulton-county/fulton-county-departments/registration-and-elections",
+      "phone": "404-612-7020",
+      "items": [
+        {
+          "label": "Register to Vote",
+          "url": "https://www.fultoncountyga.gov/inside-fulton-county/fulton-county-departments/registration-and-elections/voter-registration",
+          "status": "named"
+        },
+        {
+          "label": "Go to the Georgia my voter page",
+          "url": "https://mvp.sos.ga.gov/s/",
+          "status": "general"
+        },
+        {
+          "label": "Find My Polling Site",
+          "url": "https://www.fultoncountyga.gov/inside-fulton-county/fulton-county-departments/registration-and-elections/find-my-polling-site",
+          "status": "named"
+        },
+        {
+          "label": "Request/return an Absentee Ballot",
+          "url": "https://www.fultoncountyga.gov/inside-fulton-county/fulton-county-departments/registration-and-elections/absentee-voting",
+          "status": "named"
+        },
+        {
+          "label": "View Sample Ballots",
+          "url": "https://www.fultoncountyga.gov/inside-fulton-county/fulton-county-departments/registration-and-elections/sample-ballots",
+          "status": "named"
+        }
+      ]
+    },
+    {
+      "id": "gwinnett",
+      "name": "Gwinnett",
+      "entry": "https://www.gwinnettcounty.gov/government/departments/elections",
+      "phone": "678-226-7210",
+      "items": [
+        {
+          "label": "Check/Update Registration (card description: Register to vote)",
+          "url": "https://www.gwinnettcounty.gov/government/departments/elections/register-vote",
+          "status": "named"
+        },
+        {
+          "label": "Check/Update Registration",
+          "url": "https://mvp.sos.ga.gov/s/",
+          "status": "named"
+        },
+        {
+          "label": "Find Polling Location",
+          "url": "https://www.gwinnettcounty.gov/government/departments/elections/polling-place-locator",
+          "status": "named"
+        },
+        {
+          "label": "Absentee Voting",
+          "url": "https://www.gwinnettcounty.gov/government/departments/elections/voting/absentee",
+          "status": "named"
+        },
+        {
+          "label": "View Sample Ballot",
+          "url": "https://www.gwinnettcounty.gov/government/departments/elections/sample-ballots",
+          "status": "named"
+        }
+      ]
+    }
+  ]
+}
