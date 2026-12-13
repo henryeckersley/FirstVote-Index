@@ -1,0 +1,69 @@
+{
+  "schema": "firstvote-navigation-pilot/1",
+  "release": "2026-12-13",
+  "scope": "Three Georgia county election-office landing pages, reviewed in retrieved page text on December 13, 2026. Convenience sample; not an election performance or usability rating.",
+  "method": "Presence of a clearly named task link or linked card heading in the retrieved landing-page content. No link completion, live rendered layout, time-on-task, user testing, current election-law verification, or full-site search. 'Not observed' is not proof that information is absent. Entry pages and their retrieved versions can change.",
+  "tasks": [
+    {
+      "id": "register",
+      "label": "Register to vote"
+    },
+    {
+      "id": "status",
+      "label": "Check registration"
+    },
+    {
+      "id": "poll",
+      "label": "Find polling place"
+    },
+    {
+      "id": "absentee",
+      "label": "Request absentee voting information"
+    },
+    {
+      "id": "ballot",
+      "label": "Find sample ballot"
+    }
+  ],
+  "jurisdictions": [
+    {
+      "name": "Fulton",
+      "state": "Georgia",
+      "url": "https://www.fultoncountyga.gov/vote",
+      "observed": {
+        "register": "Register to Vote",
+        "status": "Georgia My Voter Page link (generic portal, status not explicitly named in this heading)",
+        "poll": "Find My Polling Site",
+        "absentee": "Request/return an Absentee Ballot",
+        "ballot": "View Sample Ballots"
+      },
+      "note": "The retrieved page still called the November 3, 2026 election upcoming. Verify the date and page state directly before reporting this as a current issue."
+    },
+    {
+      "name": "DeKalb",
+      "state": "Georgia",
+      "url": "https://dekalbcountyga.gov/departments/voter-registration-and-elections",
+      "observed": {
+        "register": "Register to Vote",
+        "status": "Check Registration Status",
+        "poll": "Find Your Polling Location",
+        "absentee": "Vote by Mail/Absentee",
+        "ballot": null
+      },
+      "note": "Quick links provide clear labels for several essential tasks. Sample ballot was not identified as an explicitly named link in the reviewed main-content excerpt; a broader site search was not performed."
+    },
+    {
+      "name": "Gwinnett",
+      "state": "Georgia",
+      "url": "https://www.gwinnettcounty.gov/government/departments/elections",
+      "observed": {
+        "register": "Check/Update Registration card (description includes registration)",
+        "status": "Check/Update Registration",
+        "poll": "Find Polling Location",
+        "absentee": "Absentee Voting",
+        "ballot": "View Sample Ballot"
+      },
+      "note": "Task headings are descriptive, but several associated links use generic 'Learn More' text. The visual and screen-reader context was not tested."
+    }
+  ]
+}

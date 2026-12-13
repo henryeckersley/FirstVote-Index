@@ -26,7 +26,7 @@ jobs:
       - name: Assemble static site
         run: |
           mkdir -p _site
-          cp index.html workbench.html scan.css scan.mjs scan-core.mjs styles.css app.mjs core.mjs _site/
+          cp index.html scan.html research.css research.mjs pilot.json PRODUCT.md workbench.html scan.css scan.mjs scan-core.mjs styles.css app.mjs core.mjs _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
